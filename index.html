@@ -234,30 +234,58 @@
       display: inline-flex; align-items: center; gap: 4px;
       font-size: 11px; background: #1a2e1a; color: #d4ecd4;
       padding: 3px 10px; border-radius: 20px; margin-bottom: 10px;
+      text-decoration: none; transition: background 0.2s;
     }
+    .ep-video-badge:hover { background: var(--green-accent); }
 
     /* VIDEOS */
     #videos { background: var(--green-dark); }
     #videos .section-label { color: var(--green-accent); }
     #videos .section-title { color: var(--green-light); }
     #videos .section-sub { color: rgba(212,236,212,0.6); }
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
+    .section-link {
+      display: inline-block; margin-top: 1rem; font-size: 14px;
+      color: var(--purple-light); text-decoration: none;
+      border-bottom: 1px solid rgba(201,168,232,0.4); padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
     }
-    .video-card {
-      background: var(--green-mid);
+    .section-link:hover { color: #fff; border-color: #fff; }
+    .video-group {
+      padding: 2.5rem 0; border-top: 1px solid rgba(74,124,90,0.3);
+      scroll-margin-top: 70px;
+    }
+    .video-group:first-child { border-top: none; padding-top: 0; }
+    .vg-eyebrow {
+      font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--purple-light); margin-bottom: 0.4rem;
+    }
+    .vg-title {
+      font-family: 'Special Elite', serif; font-size: clamp(22px, 4vw, 28px);
+      color: var(--green-light); line-height: 1.25; margin-bottom: 0.75rem;
+    }
+    .vg-desc {
+      font-family: 'Crimson Pro', serif; font-size: 18px; line-height: 1.65;
+      color: rgba(212,236,212,0.8); max-width: 720px; margin-bottom: 1rem;
+    }
+    .vg-listen {
+      display: inline-block; font-size: 13px; color: var(--green-light);
+      text-decoration: none; border: 1px solid rgba(74,124,90,0.7);
+      padding: 6px 16px; border-radius: 20px; margin-bottom: 1.5rem;
+      transition: background 0.2s;
+    }
+    .vg-listen:hover { background: var(--green-accent); }
+    .vid-row {
+      display: grid; gap: 16px; max-width: 960px;
+      grid-template-columns: minmax(0, 560fr) minmax(0, 177fr) minmax(0, 177fr);
+    }
+    .vid-row.solo { grid-template-columns: minmax(0, 640px); }
+    .vid {
+      position: relative; background: #0d1a0d; border-radius: 12px; overflow: hidden;
       border: 1px solid rgba(74,124,90,0.3);
-      border-radius: 12px; overflow: hidden;
-      transition: transform 0.2s;
     }
-    .video-card:hover { transform: translateY(-3px); }
-    .video-embed { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
-    .video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
-    .video-info { padding: 14px 16px; }
-    .video-title { font-size: 14px; font-weight: 500; color: var(--green-light); margin-bottom: 4px; }
-    .video-ep { font-size: 12px; color: var(--purple-light); font-family: 'Crimson Pro', serif; font-style: italic; }
+    .vid-main { aspect-ratio: 16 / 9; }
+    .vid-short { aspect-ratio: 9 / 16; }
+    .vid iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
 
     /* PHOTOS */
     #photos { background: var(--green-pale); }
@@ -337,6 +365,9 @@
       color: var(--purple-light); margin-bottom: 8px;
     }
     .footer-credit { font-size: 13px; color: rgba(212,236,212,0.5); }
+    .footer-links { font-size: 14px; color: rgba(212,236,212,0.5); margin-bottom: 10px; }
+    .footer-links a { color: var(--green-light); text-decoration: none; margin: 0 8px; }
+    .footer-links a:hover { text-decoration: underline; }
 
     /* ANIMATIONS */
     @keyframes fadeUp {
@@ -363,7 +394,9 @@
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
       .scholar-grid { grid-template-columns: repeat(2, 1fr); }
       .photo-grid { grid-template-columns: repeat(2, 1fr); }
-      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .vid-row { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .vid-row .vid-main { grid-column: 1 / -1; }
+      .vid-row.solo { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -390,11 +423,11 @@
   <p class="hero-tagline">Hidden Stories, Student Discoveries</p>
   <p class="hero-desc">A student-produced podcast series exploring the history, culture, health, and community of Savannah, Georgia — one conversation at a time.</p>
   <div class="hero-btns">
-    <a href="https://open.spotify.com" class="btn-primary" target="_blank" rel="noopener">
+    <a href="https://open.spotify.com/show/363SrSFyVRHSltKoxe6ue5" class="btn-primary" target="_blank" rel="noopener">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
       Listen on Spotify
     </a>
-    <a href="#videos" class="btn-outline">Watch Videos</a>
+    <a href="https://www.youtube.com/@savannahuncovered" class="btn-outline" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
   </div>
   <span class="hero-scroll">↓ explore</span>
 </div>
@@ -405,13 +438,14 @@
     <div class="section-header reveal">
       <p class="section-label">The Podcast</p>
       <h2 class="section-title">Episodes</h2>
-      <p class="section-sub">Three seasons of student-produced storytelling from the heart of Savannah</p>
+      <p class="section-sub">Four seasons of student-produced storytelling from the heart of Savannah</p>
     </div>
     <div class="season-tabs reveal">
       <button class="tab active" onclick="showSeason('all', this)">All Seasons</button>
       <button class="tab" onclick="showSeason('s1', this)">Season 1</button>
       <button class="tab" onclick="showSeason('s2', this)">Season 2</button>
       <button class="tab" onclick="showSeason('s3', this)">Season 3</button>
+      <button class="tab" onclick="showSeason('s4', this)">Season 4</button>
     </div>
 
     <!-- SEASON 1 -->
@@ -461,7 +495,7 @@
               <p class="ep-hosts">Honors Savannah Scholars: Cassandra, Abby & Kiara</p>
             </div>
           </div>
-          <span class="ep-video-badge">🎬 Videos available</span>
+          <a class="ep-video-badge" href="#vid-s1e3">🎬 Videos available</a>
           <p class="ep-question">"What plants did Georgia's earliest settlers try to grow and why?"</p>
           <p class="ep-expert"><strong>Expert:</strong> Shawn Ferrer, Interpretive Ranger, Wormsloe State Historic Site</p>
           <p class="ep-desc">Cassandra, Abby, and Kiara explore the Trustees Garden in its historical, biological, and pharmacological contexts, explaining how early colonists created a biological research center to find the right plants for Georgia soil.</p>
@@ -490,7 +524,7 @@
               <p class="ep-hosts">Honors Savannah Scholars: Zaniya, Dontavious, Sarah & Kelly</p>
             </div>
           </div>
-          <span class="ep-video-badge">🎬 Videos available</span>
+          <a class="ep-video-badge" href="#vid-s2e1">🎬 Videos available</a>
           <p class="ep-question">"What has the Frank Callen Boys and Girls Club done for the youth of Savannah?"</p>
           <p class="ep-expert"><strong>Expert:</strong> Mr. Mark Lindsay, CEO, Frank Callen Boys and Girls Club</p>
           <p class="ep-desc">Zaniya, Dontavious, Sarah, and Kelly examine the history and impact of the club on Savannah's young people over the years.</p>
@@ -525,6 +559,7 @@
               <p class="ep-hosts">Honors Savannah Scholars: Vanessa, Abie, KK & Daniel</p>
             </div>
           </div>
+          <a class="ep-video-badge" href="#vid-s2e3">🎬 Videos available</a>
           <p class="ep-question">"How has Savannah's global influence shaped its history and communities?"</p>
           <p class="ep-expert"><strong>Experts:</strong> Dr. Christopher Hendricks; Ms. Laurely Caycho; Ms. Lescia Gonzalez Rivera</p>
           <p class="ep-desc">The team covers Savannah's foreign-born population, immigration waves, and how different cultures have influenced the city's buildings, neighborhoods, and campus life.</p>
@@ -576,6 +611,7 @@
               <p class="ep-hosts">Honors Savannah Scholars: Abigail, Ashlea, Bryce & Christian</p>
             </div>
           </div>
+          <a class="ep-video-badge" href="#vid-s2e6">🎬 Videos available</a>
           <p class="ep-question">"What does the Savannah Jazz Festival mean to the city?"</p>
           <p class="ep-expert"><strong>Expert:</strong> Professor Stephen Primatic, Gretsch School of Music</p>
           <p class="ep-desc">The team covers the importance of this free festival — how it began, how it evolved, and what the future holds — and how it supports Savannah's history, tourism, and economy.</p>
@@ -593,6 +629,7 @@
               <p class="ep-hosts">Honors Savannah Scholars: Eva, Juliana & Samaya</p>
             </div>
           </div>
+          <a class="ep-video-badge" href="#vid-s2e7">🎬 Videos available</a>
           <p class="ep-question">"How are Savannah's historic house museums telling more complete stories about the past?"</p>
           <p class="ep-expert"><strong>Experts:</strong> Kendall Graham, Historic Savannah Foundation; Danielle Hodes, Davenport House Museum</p>
           <p class="ep-desc">The team examines how museums are moving beyond romanticized versions of the Old South to humanize forgotten voices — including the stories of enslaved individuals and Savannah's Chinese immigrant community.</p>
@@ -618,6 +655,7 @@
               <p class="ep-hosts">Honors Savannah Scholars: Gwyneth, Belle & Stephanie</p>
             </div>
           </div>
+          <a class="ep-video-badge" href="#vid-s3e1">🎬 Videos available</a>
           <p class="ep-question">"What was the Armstrong campus like before it joined the university?"</p>
           <p class="ep-expert"><strong>Experts:</strong> Alumna Gabby Giles; Professor Olavi Arens</p>
           <p class="ep-desc">Gwyneth, Belle, and Stephanie explore the rich history of Armstrong State University, uncovering the campus's origins as a junior college in 1935 and painting a vivid picture of what the school was like before the merger.</p>
@@ -652,6 +690,7 @@
               <p class="ep-hosts">Honors Savannah Scholars: Cassandra, Kiara & Sarah</p>
             </div>
           </div>
+          <a class="ep-video-badge" href="#vid-s3e3">🎬 Videos available</a>
           <p class="ep-question">"How did Forsyth Park transform from a 19th-century city commons into Savannah's cultural heart?"</p>
           <p class="ep-expert"><strong>Experts:</strong> Hugh Golson, local historian; Asia Harold, Executive Director, Forsyth Farmers' Market</p>
           <p class="ep-desc">The team uncovers the park's origins, the evolution of its iconic fountain and landscape, and the modern events that actively build Savannah's community today.</p>
@@ -697,6 +736,31 @@
 
       </div>
     </div>
+
+    <!-- SEASON 4 -->
+    <div class="season-block active" id="block-s4" style="margin-top:3rem;">
+      <div class="season-label">Season 4</div>
+      <div class="ep-grid">
+
+        <div class="ep-card reveal">
+          <div class="ep-header">
+            <div class="ep-num">1</div>
+            <div class="ep-meta">
+              <p class="ep-title">How the Economic State of Savannah Affects Children's Health</p>
+              <p class="ep-hosts">Honors Savannah Scholars: Sidney, Kami &amp; Edna</p>
+            </div>
+          </div>
+          <p class="ep-question">"How do economic conditions shape a child's ability to grow up healthy in Savannah?"</p>
+          <p class="ep-expert"><strong>Experts:</strong> Dr. Cuiping Schiman, economics professor, Georgia Southern University; Dr. Anil Piya, local pediatric endocrinologist</p>
+          <p class="ep-desc">Sidney, Kami, and Edna explore how household finances shape pediatric health outcomes, drawing on local findings such as 2023 Census data showing that 29.1% of Savannah's children live below poverty thresholds. The episode also looks at how programs like Head Start help parents build skills and career pathways, showing that children's health depends on far more than clinic visits.</p>
+          <div class="ep-footer">
+            <span class="ep-tag">Health &amp; Community</span>
+            <div class="ep-links"><a href="https://open.spotify.com/episode/57cgJEq0pWebHnrLZbGVwG" class="ep-link" target="_blank" rel="noopener noreferrer">Listen</a></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
   </div>
 </section>
 
@@ -704,73 +768,96 @@
 <section id="videos">
   <div class="container">
     <div class="section-header reveal">
-      <p class="section-label">Field Footage</p>
+      <p class="section-label">Companion Videos</p>
       <h2 class="section-title">Videos</h2>
-      <p class="section-sub">Behind-the-scenes and supplemental footage from the Honors Savannah Scholars</p>
+      <p class="section-sub">Behind-the-scenes footage, documentaries, and promos that go with our podcast episodes</p>
+      <a class="section-link" href="https://www.youtube.com/@savannahuncovered" target="_blank" rel="noopener noreferrer">See all videos on our YouTube channel →</a>
     </div>
-    <div class="video-grid">
+    <div class="video-groups">
 
-      <div class="video-card reveal">
-        <div class="video-embed">
-          <iframe src="https://www.youtube.com/embed/LCEmh5oSqII" title="Trustees Garden field footage" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="video-info">
-          <p class="video-title">Trustees Garden — field footage</p>
-          <p class="video-ep">Season 1, Episode 3</p>
+      <div class="video-group reveal" id="vid-s1e3">
+        <p class="vg-eyebrow">Season 1 · Episode 3</p>
+        <h3 class="vg-title">Trustees Garden in Context</h3>
+        <p class="vg-desc">Companion footage for Season 1, Episode 3: Trustees Garden in Context.</p>
+        <a class="vg-listen" href="https://open.spotify.com/episode/4ySa9k8MRFFsCRYJyC2Riq" target="_blank" rel="noopener noreferrer">Listen to the podcast episode →</a>
+        <div class="vid-row">
+        <div class="vid vid-main"><iframe src="https://www.youtube.com/embed/LCEmh5oSqII" title="Trustees Garden in Context — full video" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vid vid-short"><iframe src="https://www.youtube.com/embed/h935D4iuw3s" title="Trustees Garden in Context — short 1" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vid vid-short"><iframe src="https://www.youtube.com/embed/1XG8b9JHZ-0" title="Trustees Garden in Context — short 2" allowfullscreen loading="lazy"></iframe></div>
         </div>
       </div>
 
-      <div class="video-card reveal">
-        <div class="video-embed">
-          <iframe src="https://www.youtube.com/embed/R530VbD6W4Q" title="Frank Callen Boys and Girls Club visit" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="video-info">
-          <p class="video-title">Frank Callen Boys & Girls Club — full visit</p>
-          <p class="video-ep">Season 2, Episode 1</p>
-        </div>
-      </div>
-
-      <div class="video-card reveal">
-        <div class="video-embed">
-          <iframe src="https://www.youtube.com/embed/fHd8ATYrqbM" title="Frank Callen Club impact interview short" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="video-info">
-          <p class="video-title">Short: Club impact interview</p>
-          <p class="video-ep">Season 2, Episode 1</p>
+      <div class="video-group reveal" id="vid-s2e1">
+        <p class="vg-eyebrow">Season 2 · Episode 1</p>
+        <h3 class="vg-title">The Impact of the Frank Callen Boys and Girls Club</h3>
+        <p class="vg-desc">Companion footage for Season 2, Episode 1: The Impact of the Frank Callen Boys and Girls Club.</p>
+        <a class="vg-listen" href="https://open.spotify.com/episode/0SgDpxBf4GjocCfYlyPrRp" target="_blank" rel="noopener noreferrer">Listen to the podcast episode →</a>
+        <div class="vid-row">
+        <div class="vid vid-main"><iframe src="https://www.youtube.com/embed/R530VbD6W4Q" title="The Impact of the Frank Callen Boys and Girls Club — full video" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vid vid-short"><iframe src="https://www.youtube.com/embed/fHd8ATYrqbM" title="The Impact of the Frank Callen Boys and Girls Club — short 1" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vid vid-short"><iframe src="https://www.youtube.com/embed/5r3IBxSLl6M" title="The Impact of the Frank Callen Boys and Girls Club — short 2" allowfullscreen loading="lazy"></iframe></div>
         </div>
       </div>
 
-      <div class="video-card reveal">
-        <div class="video-embed">
-          <iframe src="https://www.youtube.com/embed/5r3IBxSLl6M" title="Frank Callen Club highlights short" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="video-info">
-          <p class="video-title">Short: Club highlights</p>
-          <p class="video-ep">Season 2, Episode 1</p>
-        </div>
-      </div>
-
-      <div class="video-card reveal">
-        <div class="video-embed">
-          <iframe src="https://www.youtube.com/embed/h935D4iuw3s" title="Trustees Garden short 1" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="video-info">
-          <p class="video-title">Short: Trustees Garden visit</p>
-          <p class="video-ep">Season 1, Episode 3</p>
+      <div class="video-group reveal" id="vid-s2e3">
+        <p class="vg-eyebrow">Season 2 · Episode 3</p>
+        <h3 class="vg-title">Internationality Within Savannah</h3>
+        <p class="vg-desc">Hit the streets of downtown Savannah and experience campus life with Honors Savannah Scholars KK, Vanessa, and Daniel. Featuring highlights from vibrant campus events and a walk through the city, this companion video brings Episode 2.3: Internationality Within Savannah to life.</p>
+        <a class="vg-listen" href="https://open.spotify.com/episode/2imwk6Rs07Be4qrazacNHZ" target="_blank" rel="noopener noreferrer">Listen to the podcast episode →</a>
+        <div class="vid-row">
+        <div class="vid vid-main"><iframe src="https://www.youtube.com/embed/wFGzxqTrSRo" title="Internationality Within Savannah — full video" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vid vid-short"><iframe src="https://www.youtube.com/embed/0CvMkMiX6tU" title="Internationality Within Savannah — short 1" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vid vid-short"><iframe src="https://www.youtube.com/embed/kuphKjv519I" title="Internationality Within Savannah — short 2" allowfullscreen loading="lazy"></iframe></div>
         </div>
       </div>
 
-      <div class="video-card reveal">
-        <div class="video-embed">
-          <iframe src="https://www.youtube.com/embed/1XG8b9JHZ-0" title="Trustees Garden short 2" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="video-info">
-          <p class="video-title">Short: Trustees Garden highlights</p>
-          <p class="video-ep">Season 1, Episode 3</p>
+      <div class="video-group reveal" id="vid-s2e6">
+        <p class="vg-eyebrow">Season 2 · Episode 6</p>
+        <h3 class="vg-title">The Savannah Jazz Festival</h3>
+        <p class="vg-desc">Experience the music, energy, and community impact of one of Savannah's favorite traditions with Honors Savannah Scholars Abigail and Bryce. Featuring video highlights and new insights, this Podcast Overview expands on Season 2, Episode 6: The Savannah Jazz Festival.</p>
+        <a class="vg-listen" href="https://open.spotify.com/episode/29plC2HexsdRHWUdwtdyKH" target="_blank" rel="noopener noreferrer">Listen to the podcast episode →</a>
+        <div class="vid-row solo">
+        <div class="vid vid-main"><iframe src="https://www.youtube.com/embed/A2Z3ADJEbpQ" title="The Savannah Jazz Festival — full video" allowfullscreen loading="lazy"></iframe></div>
         </div>
       </div>
 
-      <!-- ADD MORE VIDEOS HERE — copy a video-card block above and replace the YouTube ID and title -->
+      <div class="video-group reveal" id="vid-s2e7">
+        <p class="vg-eyebrow">Season 2 · Episode 7</p>
+        <h3 class="vg-title">Interpreting Savannah's House Museums in the 21st Century</h3>
+        <p class="vg-desc">Step inside two of Savannah's most iconic historic sites with Honors Savannah Scholars Sarah and Cassandra. Visiting both the Davenport House Museum and the Owens-Thomas House &amp; Slave Quarters, this Podcast Documentary explores the real-world history and research behind Season 2, Episode 7: Interpreting Savannah's House Museums in the 21st Century.</p>
+        <a class="vg-listen" href="https://open.spotify.com/episode/3G5bAZYR57VMWlJrsDj1WE" target="_blank" rel="noopener noreferrer">Listen to the podcast episode →</a>
+        <div class="vid-row">
+        <div class="vid vid-main"><iframe src="https://www.youtube.com/embed/VcUIVqx907c" title="Interpreting Savannah's House Museums in the 21st Century — full video" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vid vid-short"><iframe src="https://www.youtube.com/embed/COeIbbNAnds" title="Interpreting Savannah's House Museums in the 21st Century — short 1" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vid vid-short"><iframe src="https://www.youtube.com/embed/9_g_Y1SVZ-8" title="Interpreting Savannah's House Museums in the 21st Century — short 2" allowfullscreen loading="lazy"></iframe></div>
+        </div>
+      </div>
+
+      <div class="video-group reveal" id="vid-s3e1">
+        <p class="vg-eyebrow">Season 3 · Episode 1</p>
+        <h3 class="vg-title">Armstrong Before the Eagle</h3>
+        <p class="vg-desc">Join Skyy and Eva on a walking tour of Georgia Southern's Armstrong Campus as it looks today, including a look inside the Armstrong Athletic Hall of Fame. In this companion video for Episode 3.1, they explore the campus grounds and describe what student life was like at Armstrong before the 2017 consolidation.</p>
+        <a class="vg-listen" href="https://open.spotify.com/episode/0mgrlFm8VbT5HVlKyyNuA1" target="_blank" rel="noopener noreferrer">Listen to the podcast episode →</a>
+        <div class="vid-row solo">
+        <div class="vid vid-main"><iframe src="https://www.youtube.com/embed/nVe6D5HOSnQ" title="Armstrong Before the Eagle — full video" allowfullscreen loading="lazy"></iframe></div>
+        </div>
+      </div>
+
+      <div class="video-group reveal" id="vid-s3e3">
+        <p class="vg-eyebrow">Season 3 · Episode 3</p>
+        <h3 class="vg-title">Forsyth Park: Past, Present, and Future</h3>
+        <p class="vg-desc">Explore the cultural heart of Savannah with Honors Savannah Scholars Bri and Yahri. Filmed on location in Forsyth Park, this Podcast Documentary features visual highlights and new interviews with Forsyth Farmers' Market Executive Director Asia Harold and local vendor Marquita of “More Than Cakes” to expand on Season 3, Episode 3: Forsyth Park: Past, Present, and Future.</p>
+        <a class="vg-listen" href="https://open.spotify.com/episode/1WIH2ulYMs9xtRUJJTz9R3" target="_blank" rel="noopener noreferrer">Listen to the podcast episode →</a>
+        <div class="vid-row">
+        <div class="vid vid-main"><iframe src="https://www.youtube.com/embed/SLQE3xbR9aA" title="Forsyth Park: Past, Present, and Future — full video" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vid vid-short"><iframe src="https://www.youtube.com/embed/Gwj1-G1o_Ww" title="Forsyth Park: Past, Present, and Future — short 1" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vid vid-short"><iframe src="https://www.youtube.com/embed/e_jEzfiImMU" title="Forsyth Park: Past, Present, and Future — short 2" allowfullscreen loading="lazy"></iframe></div>
+        </div>
+      </div>
+
+      <!-- ADD MORE VIDEOS HERE: copy a whole video-group block above, change its id (e.g. vid-s4e1),
+           the titles, the Spotify link and the YouTube IDs. Then add a badge to that episode's card:
+           <a class="ep-video-badge" href="#vid-s4e1">🎬 Videos available</a> -->
 
     </div>
   </div>
@@ -808,7 +895,7 @@
       <div class="about-text reveal">
         <h3>Honors Savannah Scholars</h3>
         <p>Savannah Uncovered is a student-produced podcast series created by the Honors Savannah Scholars — students at Georgia Southern University's Armstrong Campus in Savannah. Each episode is researched, recorded, and produced by students exploring the city they call home — from its history and healthcare to its music, food, and the people who make it vibrant.</p>
-        <p>Our scholars interview local experts, visit historic sites, and bring Savannah's stories to a wider audience. The podcast is now in its third season, with fifteen episodes spanning topics from colonial botany and Yellow Fever to modern speech therapy, jazz, and international cuisine.</p>
+        <p>Our scholars interview local experts, visit historic sites, and bring Savannah's stories to a wider audience. The podcast is now in its fourth season, with more than fifteen episodes spanning topics from colonial botany and Yellow Fever to modern speech therapy, jazz, children's health, and international cuisine.</p>
         <p>Every episode is a collaboration between curious students and generous community experts who share their knowledge and passion for this remarkable city.</p>
         <p class="about-credit">A project of the Honors Savannah Scholars</p>
       </div>
@@ -856,6 +943,11 @@
 <footer>
   <p class="footer-logo">Savannah Uncovered</p>
   <p class="footer-tagline">Hidden Stories, Student Discoveries</p>
+  <p class="footer-links">
+    <a href="https://www.youtube.com/@savannahuncovered" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://open.spotify.com/show/363SrSFyVRHSltKoxe6ue5" target="_blank" rel="noopener noreferrer">Spotify</a>
+  </p>
   <p class="footer-credit">A project of the Honors Savannah Scholars</p>
 </footer>
 
@@ -869,7 +961,7 @@
   function showSeason(season, btn) {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
-    const blocks = ['block-s1', 'block-s2', 'block-s3'];
+    const blocks = ['block-s1', 'block-s2', 'block-s3', 'block-s4'];
     blocks.forEach(id => {
       const el = document.getElementById(id);
       if (season === 'all') {
